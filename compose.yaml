@@ -1,0 +1,29 @@
+services:
+  mdriven_server:
+    build:
+      dockerfile: MDrivenServer.Dockerfile
+    networks:
+      - app_net
+    volumes:
+      - mdriven_server_data:/app
+    ports:
+      - "5010:5010"
+
+  mdriven_turnkey:
+    build:
+      dockerfile: MDrivenTurnkey.Dockerfile
+    networks:
+      - app_net
+    volumes:
+      - mdriven_turnkey_data:/app
+    ports:
+      - "5020:5020"
+    depends_on:
+      - mdriven_server
+
+volumes:
+  mdriven_turnkey_data:
+  mdriven_server_data:
+
+networks:
+  app_net:
